@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- Generated automation YAML now quotes the alias and any unusual
+  `service_data` keys, so a name such as `Kitchen: evening` or a key with a
+  newline can no longer break or inject into the YAML.
+- List and object values (for example `rgb_color: [255, 0, 0]`) are kept as
+  YAML structures instead of being turned into a quoted Python string.
+- Keys spelt like YAML 1.1 booleans (`on`, `off`, `yes`, `no`) are quoted.
+- `service_data` containing `NaN` or `Infinity` is rejected with HTTP 400.
+- Reloading the integration no longer fails by re-registering its static
+  path and HTTP views.
+
 ## [0.1.3] – 2026-05-22
 
 ### Fixed
